@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#176b58">
+<title>المحققة الصحية | تحدي المعلومات الصحية</title>
+<style>
+:root{--green:#176b58;--green2:#23866d;--mint:#e9f5ef;--ink:#183b35;--muted:#647a73;--line:#dce9e3;--red:#b94c3b;--redbg:#fff0ed;--gold:#f0c66b}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(150deg,#f3faf6,#e8f2ed);color:var(--ink);min-height:100vh;padding:22px 14px 34px}
+.wrap{max-width:760px;margin:auto}.hero{background:linear-gradient(135deg,#145b4c,#23866d);color:#fff;border-radius:26px;padding:28px 22px;text-align:center;box-shadow:0 12px 30px #164f4026;position:relative;overflow:hidden}.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff26;border-radius:50%;width:180px;height:180px}.hero:before{top:-105px;right:-55px}.hero:after{bottom:-130px;left:-45px;width:230px;height:230px}.logo{width:64px;height:64px;border-radius:20px;background:#ffffff20;display:grid;place-items:center;margin:0 auto 12px;font-size:34px}.eyebrow{font-size:13px;letter-spacing:.3px;color:#d5eee4;margin-bottom:7px}.hero h1{font-size:clamp(25px,5vw,36px);margin:0 0 9px}.hero p{margin:0;color:#e4f3ed;font-size:15px;line-height:1.8}.progress-wrap{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 17px;margin:18px 0;display:flex;align-items:center;gap:13px}.progress-copy{font-size:13px;color:var(--muted);white-space:nowrap}.bar{height:9px;background:#edf3ef;border-radius:20px;overflow:hidden;flex:1}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#23866d,#8cc9a9);border-radius:20px;transition:width .3s}.score{font-weight:bold;color:var(--green);font-size:13px;white-space:nowrap}.question{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;margin:16px 0;box-shadow:0 7px 20px #174f3e0a}.qtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.qnum{background:var(--mint);color:var(--green);padding:7px 12px;border-radius:30px;font-size:12px;font-weight:bold}.qicon{font-size:24px}.question h2{font-size:19px;line-height:1.7;margin:0 0 16px}.options{display:grid;gap:10px}.option{width:100%;display:flex;align-items:center;gap:11px;text-align:right;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:13px 14px;color:var(--ink);font:inherit;font-size:14px;line-height:1.7;cursor:pointer;transition:.18s}.option:hover{border-color:#79b69b;background:#f8fcf9}.letter{flex:0 0 30px;height:30px;border-radius:10px;background:#f0f5f2;color:var(--green);display:grid;place-items:center;font-weight:bold}.option .mark{margin-right:auto;font-size:19px;font-weight:bold}.option.correct{border-color:#40a77a;background:#eaf7ef;color:#145d40}.option.correct .letter{background:#d3efdd}.option.wrong{border-color:#d77b6c;background:var(--redbg);color:#963b30}.option.wrong .letter{background:#ffded8;color:#963b30}.feedback{display:none;margin-top:13px;padding:12px 14px;border-radius:13px;font-size:13px;line-height:1.8}.feedback.show{display:block}.feedback.good{background:#eaf7ef;color:#176342}.feedback.try{background:var(--redbg);color:#9b4034}.finish{display:none;text-align:center;background:#fff;border:1px solid var(--line);border-radius:22px;padding:23px;margin-top:18px}.finish.show{display:block}.finish .trophy{font-size:42px}.finish h2{margin:7px 0;color:var(--green)}.finish p{color:var(--muted);line-height:1.8}.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:17px}.btn{border:0;border-radius:13px;padding:12px 20px;font:inherit;font-weight:bold;cursor:pointer}.btn-primary{background:var(--green);color:#fff}.btn-light{background:var(--mint);color:var(--green)}.footer{text-align:center;color:var(--muted);font-size:13px;margin:24px 0 4px}.footer strong{display:block;color:var(--green);font-size:15px;margin-top:5px}.hint{text-align:center;color:var(--muted);font-size:12px;margin:12px 0 0}
+@media(max-width:520px){body{padding:13px 10px 25px}.hero{padding:23px 15px}.question{padding:17px 14px}.question h2{font-size:17px}.option{font-size:13px;padding:11px 10px}.progress-wrap{gap:8px;padding:12px}.progress-copy,.score{font-size:11px}}
+@media print{body{background:#fff}.option{break-inside:avoid}.btn{display:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+  <div class="logo" aria-hidden="true">🩺</div>
+  <div class="eyebrow">مدارس المتقدمة</div>
+  <h1>المحققة الصحية 🕵️‍♀️</h1>
+  <p>تحدّي معلوماتك الصحية!<br>اختاري الإجابة الصحيحة واكتشفي نتيجتك فورًا.</p>
+</header>
+<section class="progress-wrap" aria-label="تقدم التحدي">
+  <span class="progress-copy" id="progressText">تمت الإجابة: 0 من 2</span>
+  <div class="bar"><span id="progressBar"></span></div>
+  <span class="score" id="scoreText">⭐ 0 / 2</span>
+</section>
+<section class="question" data-question="0">
+  <div class="qtop"><span class="qnum">السؤال الأول</span><span class="qicon">🩹</span></div>
+  <h2>ماذا تفعلين عند حدوث جرح بسيط؟</h2>
+  <div class="options">
+    <button class="option" data-index="0"><span class="letter">أ</span><span>أترك الجرح دون تنظيف.</span><span class="mark"></span></button>
+    <button class="option" data-index="1"><span class="letter">ب</span><span>أغسل الجرح بالماء الجاري وأجففه بلطف بشاش نظيف.</span><span class="mark"></span></button>
+    <button class="option" data-index="2"><span class="letter">ج</span><span>ألمس الجرح بيدي المتسخة.</span><span class="mark"></span></button>
+    <button class="option" data-index="3"><span class="letter">د</span><span>أضع عليه العطور أو الكريمات مباشرة.</span><span class="mark"></span></button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</section>
+<section class="question" data-question="1">
+  <div class="qtop"><span class="qnum">السؤال الثاني</span><span class="qicon">🪥</span></div>
+  <h2>ما الطريقة الصحيحة لتفريش الأسنان؟</h2>
+  <div class="options">
+    <button class="option" data-index="0"><span class="letter">أ</span><span>تفريش الأسنان بسرعة ولمدة قصيرة.</span><span class="mark"></span></button>
+    <button class="option" data-index="1"><span class="letter">ب</span><span>تفريش الأسنان من الأمام فقط.</span><span class="mark"></span></button>
+    <button class="option" data-index="2"><span class="letter">ج</span><span>استخدام فرشاة ناعمة ومعجون، وتنظيف الأسنان العلوية والسفلية بحركات دائرية، وكذلك تنظيف اللسان.</span><span class="mark"></span></button>
+    <button class="option" data-index="3"><span class="letter">د</span><span>تفريش الأسنان مرة واحدة في الأسبوع.</span><span class="mark"></span></button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</section>
+<section class="finish" id="finish" aria-live="polite">
+  <div class="trophy" id="trophy">🏆</div>
+  <h2 id="finishTitle">أحسنتِ يا بطلة الصحة!</h2>
+  <p id="finishMessage"></p>
+  <div class="actions"><button class="btn btn-primary" id="retry">إعادة التحدي ↻</button></div>
+</section>
+<p class="hint">اختاري إجابة لكل سؤال، وستظهر لك النتيجة مباشرة.</p>
+<footer class="footer">التوجيه الصحي<strong>هديل العدوان</strong></footer>
+</main>
+<script>
+const correctAnswers=[1,2];
+const explanations=[
+ 'أحسنتِ! اغسلي الجرح بالماء الجاري وجففيه بلطف بشاش نظيف، ثم أبلغي المعلمة أو مسؤولة الصحة المدرسية.',
+ 'رائعة! استخدمي فرشاة ناعمة ومعجونًا مناسبًا، ونظّفي الأسنان بحركات دائرية لطيفة ولا تنسي اللسان.'
+];
+const questions=[...document.querySelectorAll('.question')];
+const chosen={};
+function update(){
+ const answered=Object.keys(chosen).length;
+ const score=Object.entries(chosen).filter(([q,a])=>correctAnswers[Number(q)]===a).length;
+ document.getElementById('progressText').textContent=`تمت الإجابة: ${answered} من 2`;
+ document.getElementById('progressBar').style.width=(answered/2*100)+'%';
+ document.getElementById('scoreText').textContent=`⭐ ${score} / 2`;
+ if(answered===2){
+  const perfect=score===2;
+  document.getElementById('trophy').textContent=perfect?'🏆':'🌟';
+  document.getElementById('finishTitle').textContent=perfect?'بطلة الصحة! أحسنتِ':'أحسنتِ المشاركة!';
+  document.getElementById('finishMessage').textContent=`نتيجتك ${score} من 2. ${perfect?'إجابات رائعة، استمري في المحافظة على صحتك!':'راجعي الإجابات وحاولي مرة أخرى لتحصلي على الدرجة الكاملة.'}`;
+  document.getElementById('finish').classList.add('show');
+ } else document.getElementById('finish').classList.remove('show');
+}
+questions.forEach((section,q)=>{
+ section.querySelectorAll('.option').forEach(btn=>btn.addEventListener('click',()=>{
+  if(chosen[q]!==undefined)return;
+  const answer=Number(btn.dataset.index);chosen[q]=answer;
+  const right=answer===correctAnswers[q];
+  section.querySelectorAll('.option').forEach((b)=>{
+   b.disabled=true;
+   const idx=Number(b.dataset.index);
+   if(idx===correctAnswers[q]){b.classList.add('correct');b.querySelector('.mark').textContent='✓';}
+   else if(idx===answer){b.classList.add('wrong');b.querySelector('.mark').textContent='✕';}
+  });
+  const feedback=section.querySelector('.feedback');
+  feedback.className='feedback show '+(right?'good':'try');
+  feedback.textContent=right?'✓ إجابة صحيحة! '+explanations[q]:'✗ ليست الإجابة الصحيحة. الإجابة الصحيحة هي: '+['أ','ب','ج','د'][correctAnswers[q]]+'. '+explanations[q];
+  update();
+ }));
+});
+document.getElementById('retry').addEventListener('click',()=>{
+ Object.keys(chosen).forEach(k=>delete chosen[k]);
+ questions.forEach(section=>{
+  section.querySelectorAll('.option').forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong');b.querySelector('.mark').textContent='';});
+  const f=section.querySelector('.feedback');f.className='feedback';f.textContent='';
+ });
+ update();window.scrollTo({top:0,behavior:'smooth'});
+});
+</script>
+</body>
+</html>
